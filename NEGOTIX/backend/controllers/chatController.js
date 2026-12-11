@@ -5,6 +5,9 @@ import dotenv from "dotenv";
 // Load .env file
 dotenv.config();
 
+const key = process.env.GROQ_API_KEY || "";
+console.log("Groq key check:", key.length, key.slice(-4), key !== key.trim());
+
 // Initialize Groq client
 const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY,
