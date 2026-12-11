@@ -59,9 +59,9 @@ export async function chatWithSeller(req, res) {
       },
     ];
 
-    // Call Groq API
+     // Call Groq API
     const completion = await groq.chat.completions.create({
-      model: "llama-3.1-8b-instant",
+      model: "openai/gpt-oss-20b",
       messages: [
         {
           role: "system",
@@ -70,7 +70,8 @@ export async function chatWithSeller(req, res) {
         ...messages,
       ],
       temperature: 0.8,
-      max_tokens: 200,
+      max_completion_tokens: 1000,
+      reasoning_effort: "low",
     });
 
     // Safe response handling (FIXED)
